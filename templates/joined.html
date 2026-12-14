@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Общая таблица{% endblock %}
+{% block content %}
+  <h1>Общая таблица</h1>
+  <form class="controls" method="get" action="{% url 'joined' %}">
+    <div>
+      <label for="source">Источник данных</label>
+      <select id="source" name="source">
+        <option value="joined"{% if selected_source != 'view' %} selected{% endif %}>Объединённый запрос</option>
+        <option value="view"{% if selected_source == 'view' %} selected{% endif %}>Представление (VIEW)</option>
+      </select>
+    </div>
+    <button type="submit">Показать</button>
+  </form>
+  {% if server_error or page_error %}
+    <p class="notice error" role="alert">{% firstof server_error page_error %}</p>
+  {% else %}
+    {% include "includes/grid.html" with caption="Остатки, поступления и поставки" %}
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Задача 1{% endblock %}
+{% block content %}
+  <h1>Поступления по году завершения договора</h1>
+  <form class="controls" method="get" action="{% url 'task1' %}">
+    {{ form }}
+    <button type="submit">Показать поступления</button>
+  </form>
+  {% if server_error or page_error %}
+    <p class="notice error" role="alert">{% firstof server_error page_error %}</p>
+  {% elif not form.errors %}
+    {% include "includes/grid.html" with caption="Подходящие поступления" empty_message="Нет поступлений по договорам, завершающимся в выбранном году." %}
+  {% endif %}
+{% endblock %}

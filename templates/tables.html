@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Таблицы{% endblock %}
+{% block content %}
+  <h1>Таблицы</h1>
+  <form class="controls" method="get" action="{% url 'table_list' %}">
+    <div>
+      <label for="table">Таблица</label>
+      <select id="table" name="table">
+        {% for key, label in table_options %}
+          <option value="{{ key }}"{% if key == selected_table %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit">Показать</button>
+  </form>
+  {% if server_error or page_error %}
+    <p class="notice error" role="alert">{% firstof server_error page_error %}</p>
+  {% else %}
+    {% if create_url %}<p><a class="button secondary" href="{{ create_url }}">Добавить запись</a></p>{% endif %}
+    {% include "includes/grid.html" with caption="Записи выбранной таблицы" editable=True %}
+  {% endif %}
+{% endblock %}

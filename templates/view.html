@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Представление (VIEW){% endblock %}
+{% block content %}
+  <h1>Представление (VIEW)</h1>
+  {% if server_error or page_error %}
+    <p class="notice error" role="alert">{% firstof server_error page_error %}</p>
+  {% else %}
+    {% include "includes/grid.html" with caption="Данные представления" %}
+  {% endif %}
+{% endblock %}

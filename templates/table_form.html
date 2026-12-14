@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ table_label }}{% endblock %}
+{% block content %}
+  <h1>{% if request.resolver_match.url_name == 'table_create' %}Добавление записи{% else %}Редактирование записи{% endif %}</h1>
+  <p>{{ table_label }}</p>
+  <form class="edit-form" method="post">
+    {% csrf_token %}
+    {{ form }}
+    <div class="form-actions">
+      <button type="submit">Сохранить</button>
+      <a href="{{ cancel_url }}">Отмена</a>
+    </div>
+  </form>
+{% endblock %}

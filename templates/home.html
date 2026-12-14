@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+  <h1>Таблицы варианта 11</h1>
+  {% if server_error or page_error %}<p class="notice error" role="alert">{% firstof server_error page_error %}</p>{% endif %}
+  {% for table in tables %}
+    <section class="section">
+      <div class="section-heading">
+        <h2>{{ table.label }}</h2>
+        {% if table.create_url %}<a class="button secondary" href="{{ table.create_url }}" aria-label="Добавить запись в таблицу «{{ table.label }}»">Добавить запись</a>{% endif %}
+      </div>
+      {% include "includes/grid.html" with caption=table.label columns=table.columns rows=table.rows editable=True only %}
+    </section>
+  {% empty %}
+    {% if not server_error and not page_error %}<p class="notice">Таблицы недоступны.</p>{% endif %}
+  {% endfor %}
+  {% if procedure_form %}
+    <section class="section">
+      <h2>Число поступлений за год</h2>
+      {% url 'home' as procedure_action %}
+      {% include "includes/procedure.html" with form=procedure_form page_error=procedure_error procedure_action=procedure_action result=result year=year only %}
+    </section>
+  {% endif %}
+{% endblock %}

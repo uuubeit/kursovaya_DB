@@ -1,0 +1,37 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Вариант 11{% endblock %} · Складской учёт</title>
+  <link rel="stylesheet" href="{% static 'kursach/site.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="{% url 'home' %}">Складской учёт</a>
+      <nav aria-label="Основное меню">
+        {% with current=request.resolver_match.url_name %}
+          <a href="{% url 'home' %}"{% if current == 'home' %} aria-current="page"{% endif %}>Главная</a>
+          <a href="{% url 'table_list' %}"{% if current == 'table_list' %} aria-current="page"{% endif %}>Таблицы</a>
+          <a href="{% url 'joined' %}"{% if current == 'joined' %} aria-current="page"{% endif %}>Общая таблица</a>
+          <a href="{% url 'view' %}"{% if current == 'view' %} aria-current="page"{% endif %}>Представление (VIEW)</a>
+          <a href="{% url 'procedure' %}"{% if current == 'procedure' %} aria-current="page"{% endif %}>Процедура</a>
+        {% endwith %}
+      </nav>
+      <nav aria-label="Меню задач">
+        {% with current=request.resolver_match.url_name %}
+          <a href="{% url 'task1' %}"{% if current == 'task1' %} aria-current="page"{% endif %}>Задача 1</a>
+          <a href="{% url 'task2' %}"{% if current == 'task2' %} aria-current="page"{% endif %}>Задача 2</a>
+          <a href="{% url 'task3' %}"{% if current == 'task3' %} aria-current="page"{% endif %}>Задача 3</a>
+        {% endwith %}
+      </nav>
+    </div>
+  </header>
+  <main class="container content" id="main" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

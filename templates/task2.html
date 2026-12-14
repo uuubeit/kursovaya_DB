@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Задача 2{% endblock %}
+{% block content %}
+  <h1>Поставки с завершением в {{ year }} году</h1>
+  <p>Общий план детали учитывает договоры за все годы. Поставки нумеруются отдельно для каждой детали среди результатов за {{ year }} год.</p>
+  {% if server_error or page_error %}
+    <p class="notice error" role="alert">{% firstof server_error page_error %}</p>
+  {% else %}
+    {% include "includes/grid.html" with caption="Договорные поставки" empty_message="В этом году поставки не завершаются." %}
+  {% endif %}
+{% endblock %}

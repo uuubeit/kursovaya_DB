@@ -1,0 +1,11 @@
+<form class="controls" method="get" action="{{ procedure_action }}">
+  {{ form }}
+  <button type="submit">Выполнить</button>
+</form>
+{% if server_error or page_error %}
+  <p class="notice error" role="alert">{% firstof server_error page_error %}</p>
+{% elif not form.errors %}
+  {% if result is not None and result != "" %}
+    <p class="notice">Число поступлений за {{ year }} год <strong>{{ result }}</strong></p>
+  {% endif %}
+{% endif %}
